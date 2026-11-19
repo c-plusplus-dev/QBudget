@@ -68,6 +68,7 @@ private:
     std::uint64_t _cachedManagerRevision = UINT64_MAX;
     int _cachedYear = -1;
     std::string _cachedYearText;
+    std::string _cachedYearTotalText;
 };
 
 #endif // QBUDGET_UI_MONTHSVIEW_H

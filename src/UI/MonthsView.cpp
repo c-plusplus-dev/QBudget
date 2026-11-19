@@ -45,12 +45,12 @@ MonthsView::MonthsView(
 
     _previousYearButton = std::make_unique<Button>(
         Rect{},
-        "<",
+        "◀",
         buttonStyle
     );
     _nextYearButton = std::make_unique<Button>(
         Rect{},
-        ">",
+        "▶",
         buttonStyle
     );
 
@@ -98,8 +98,14 @@ void MonthsView::refreshData() {
         tile.detail = std::to_string(tile.total) + " kr";
     }
 
+    int64_t yearTotal = 0;
+    for (const auto& tile : _tiles) {
+        yearTotal += tile.total;
+    }
+
     _cachedYear = _selectedYear;
     _cachedYearText = std::to_string(_selectedYear);
+    _cachedYearTotalText = "Total: " + std::to_string(yearTotal);
     _cachedManagerRevision = _manager.revision();
 }
 
@@ -107,8 +113,10 @@ void MonthsView::layout() {
     const float width = std::max(0.0f, _rect.size.x);
     const float height = std::max(0.0f, _rect.size.y);
 
+    const float offset = std::max(static_cast<float>(_cachedYearTotalText.size()) * 19.2f, 116.0f) - 40.0f;
+
     _previousYearButton->setRect({
-        _rect.origin.x + width - 116.0f,
+        _rect.origin.x + width - offset,
         _rect.origin.y + 12.0f,
         32.0f,
         32.0f
@@ -301,13 +309,24 @@ void MonthsView::renderImpl(Window& window) {
 
     const Rect& previousYearRect = _previousYearButton->rect();
     const float yearTextWidth = static_cast<float>(_cachedYearText.size()) * 9.6f;
+    const float yearTotalTextWidth = static_cast<float>(_cachedYearTotalText.size()) * 9.6f;
+    const float offset = std::max(yearTextWidth, yearTotalTextWidth) - 48.0f;
 
     window->renderText(
         _font,
         _cachedYearText.c_str(),
-        previousYearRect.origin.x + 36.0f +
+        previousYearRect.origin.x + offset +
             (42.0f - yearTextWidth) * 0.5f,
-        _rect.origin.y + 17.0f,
+        _rect.origin.y + 9.0f,
+        Color::white
+    );
+
+    window->renderText(
+        _font,
+        _cachedYearTotalText.c_str(),
+        previousYearRect.origin.x + offset +
+            (42.0f - yearTotalTextWidth) * 0.5f,
+        _rect.origin.y + 25.0f,
         Color::white
     );
 

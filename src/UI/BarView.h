@@ -58,7 +58,7 @@ private:
     std::vector<std::string> _blockNames;
     std::string _selectedBlock;
     std::string _titleText = "No blocks found";
-    std::string _yearText;
+    std::string _yearAndTotalText;
 
     std::array<std::int64_t, 12> _values{};
     std::array<bool, 12> _availableMonths{};

@@ -66,8 +66,8 @@ BarView::BarView(
     _chart->parent = this;
     _chart->setTooltipRenderer(
         [](Window& window,
-           Font font,
-           MonthBar& month,
+           const Font& font,
+           const MonthBar& month,
            double,
            const std::uint8_t alpha) {
             const Color color{255, 255, 255, alpha};
@@ -211,7 +211,9 @@ void BarView::refreshData() {
 
     _blockNames = std::move(names);
     _titleText = _selectedBlock.empty() ? "No blocks found" : _selectedBlock;
-    _yearText = "Year: " + std::to_string(year);
+    int64_t total = 0;
+    for (auto value : values) total += value;
+    _yearAndTotalText = "Year: " + std::to_string(year) + " | Total: " + std::to_string(total);
     _values = values;
     _availableMonths = available;
     _hasBlock = hasBlock;
@@ -402,11 +404,11 @@ void BarView::renderImpl(Window& window) {
         hasSelection ? Color::white : Color{150, 150, 150}
     );
 
-    const float yearWidth = _font.getTextWidth(_yearText);
+    const float yearWidth = _font.getTextWidth(_yearAndTotalText);
 
     window->renderText(
         _font,
-        _yearText.c_str(),
+        _yearAndTotalText.c_str(),
         _rect.origin.x + (_rect.size.x - yearWidth) * 0.5f,
         _rect.origin.y + 35.0f,
         Color{160, 160, 160}
@@ -416,7 +418,7 @@ void BarView::renderImpl(Window& window) {
     window->setRenderColor({28, 28, 28});
     window->renderRoundedRect(chartRect, 10);
 
-    if (chartRect.size.x < 100.0f || chartRect.size.y < 100.0f) {
+    if (chartRect.size.x < 200.0f || chartRect.size.y < 150.0f) {
         window->renderText(
             _font,
             "Window is too small to display the chart",

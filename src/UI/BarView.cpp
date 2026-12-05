@@ -21,14 +21,13 @@ constexpr float kHeaderHeight = 66.0f;
 constexpr float kBottomPadding = 12.0f;
 
 ButtonStyle makeBlockButtonStyle(const Font& font) {
-    return {
-        Color{40, 40, 40},
-        Color{55, 55, 55},
-        Color{70, 70, 70},
-        Color{25, 25, 25},
-        font,
-        Color::white
-    };
+    ButtonStyle buttonStyle{font};
+    buttonStyle.color = {40, 40, 40};
+    buttonStyle.hoverColor = {55, 55, 55};
+    buttonStyle.pressedColor = {70, 70, 70};
+    buttonStyle.disabledColor = {25, 25, 25};
+    buttonStyle.fontColor = Color::white;
+    return std::move(buttonStyle);
 }
 
 } // namespace

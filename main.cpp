@@ -24,12 +24,11 @@ using namespace QTip;
 namespace {
 
 ButtonStyle makeNavigationButtonStyle(const Font& font) {
-    ButtonStyle style;
+    ButtonStyle style{font};
     style.color = Color::clear;
     style.hoverColor = {40, 40, 40};
     style.pressedColor = {50, 50, 50};
     style.disabledColor = {60, 60, 60};
-    style.font = font;
     style.fontColor = Color::white;
     return style;
 }

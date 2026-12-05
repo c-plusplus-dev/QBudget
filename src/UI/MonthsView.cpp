@@ -16,14 +16,12 @@ constexpr float kHeaderHeight = 58.0f;
 constexpr float kTileGap = 12.0f;
 
 ButtonStyle makeYearButtonStyle(const Font& font) {
-    return {
-        Color{38, 38, 38},
-        Color{55, 55, 55},
-        Color{70, 70, 70},
-        Color{24, 24, 24},
-        font,
-        Color::white
-    };
+    ButtonStyle buttonStyle{font};
+    buttonStyle.color = {38, 38, 38};
+    buttonStyle.hoverColor = {55, 55, 55};
+    buttonStyle.pressedColor = {70, 70, 70};
+    buttonStyle.disabledColor = {24, 24, 24};
+    return std::move(buttonStyle);
 }
 
 } // namespace

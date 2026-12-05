@@ -9,13 +9,19 @@
 #include "QTipUIKit/Internal/Helpers.h"
 
 struct ButtonStyle {
-    QTip::Color color;
-    QTip::Color hoverColor;
-    QTip::Color pressedColor;
-    QTip::Color disabledColor;
+    QTip::Color color = {20, 20, 20};
+    QTip::Color hoverColor = {30, 30, 30};
+    QTip::Color pressedColor = {40, 40, 40};
+    QTip::Color disabledColor = {10, 10, 10};
 
-    QTip::Font font{Detail::defaultFontPath(), 16};
-    QTip::Color fontColor;
+    QTip::Font font;
+    QTip::Color fontColor = QTip::Color::white;
+
+    explicit ButtonStyle(const QTip::Font& font)
+        : font(font) {}
+
+    explicit ButtonStyle()
+        : font(Detail::defaultFontPath(), 16) {}
 };
 
 enum class ButtonState {

@@ -36,10 +36,10 @@ class Dropdown : public UIObject {
 public:
     using Formatter = std::function<std::string(const T&)>;
 
-    explicit Dropdown(QTip::Rect rect) requires Enum<T>; // auto convert enum to list
-    Dropdown(QTip::Rect rect, std::vector<T> items, Formatter formatter);
-    Dropdown(QTip::Rect rect, std::vector<T> items) requires StringConvertible<T>;
-    Dropdown(QTip::Rect rect, std::vector<DropdownItem<T>> items);
+    explicit Dropdown(QTip::Rect rect, QTip::Font font = Detail::defaultFont()) requires Enum<T>; // auto convert enum to list
+    Dropdown(QTip::Rect rect, std::vector<T> items, Formatter formatter, QTip::Font font = Detail::defaultFont());
+    Dropdown(QTip::Rect rect, std::vector<T> items, QTip::Font font = Detail::defaultFont()) requires StringConvertible<T>;
+    Dropdown(QTip::Rect rect, std::vector<DropdownItem<T>> items, QTip::Font font = Detail::defaultFont());
 
     void setCallback(std::function<void(const T&, size_t)> callback);
 
@@ -68,13 +68,7 @@ private:
     ScrollView _itemsView;
     List* _itemsList = nullptr;
 
-    ButtonStyle _buttonStyle{
-        .color = {50, 50, 50},
-        .hoverColor = {70, 70, 70},
-        .pressedColor = {30, 30, 30},
-        .disabledColor = {20, 20, 20},
-        .fontColor = QTip::Color::white
-    };
+    ButtonStyle _buttonStyle;
 
     size_t _shownItems = 0;
 

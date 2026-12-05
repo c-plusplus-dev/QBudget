@@ -10,6 +10,7 @@
 #include <Q-Tip/Math/Point.h>
 #include <algorithm>
 #include <vector>
+#include <Q-Tip/Graphics/Font.h>
 #include <SDL3/SDL_events.h>
 
 #ifndef M_PI_2
@@ -121,6 +122,8 @@ namespace Detail {
     bool pointInVB(float px, float py, const std::vector<QTip::Point>& vb);
 
     double drawPieSlice(QTip::Window& window, std::vector<QTip::Point>* vb, float cx, float cy, float radius, double percent, QTip::Color color, double startAngle = -M_PI_2);
+
+    QTip::Font defaultFont();
 }
 
 static bool operator<(const QTip::Point& lhs, const QTip::Point& rhs) {

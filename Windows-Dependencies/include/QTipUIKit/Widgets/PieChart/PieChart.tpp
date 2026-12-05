@@ -13,7 +13,7 @@
 // the constructors should only populate _items and _total, that's it.
 
 template <typename T>
-PieChart<T>::PieChart(QTip::Rect rect, std::vector<T> items, bool tooltip) requires PieChartConvertible<T> {
+PieChart<T>::PieChart(QTip::Rect rect, std::vector<T> items, bool tooltip, QTip::Font font) requires PieChartConvertible<T> : _font(font) {
     setData(items);
 
     _tooltip = tooltip;
@@ -24,7 +24,7 @@ PieChart<T>::PieChart(QTip::Rect rect, std::vector<T> items, bool tooltip) requi
 }
 
 template <typename T>
-PieChart<T>::PieChart(QTip::Rect rect, std::vector<T> items, Formatters formatters, bool tooltip) {
+PieChart<T>::PieChart(QTip::Rect rect, std::vector<T> items, Formatters formatters, bool tooltip, QTip::Font font) : _font(font) {
     setData(items, formatters);
 
     _tooltip = tooltip;
@@ -35,7 +35,7 @@ PieChart<T>::PieChart(QTip::Rect rect, std::vector<T> items, Formatters formatte
 }
 
 template <typename T>
-PieChart<T>::PieChart(QTip::Rect rect, std::vector<PieChartItem<T>> items, bool tooltip) {
+PieChart<T>::PieChart(QTip::Rect rect, std::vector<PieChartItem<T>> items, bool tooltip, QTip::Font font) : _font(font) {
     setData(items);
 
     _tooltip = tooltip;
@@ -140,8 +140,8 @@ void PieChart<T>::renderImpl(QTip::Window& window) {
         cx -= 10;
     }
 
-    auto mouseX = mousePosition.x + 10;
-    auto mouseY = mousePosition.y + 10;
+    auto mouseX = _mousePosition.x + 10;
+    auto mouseY = _mousePosition.y + 10;
     bool tooltipDrawn = false;
     for (int i = 0; i < _items.size(); i++) {
         auto& item = _items[i];
@@ -165,7 +165,7 @@ void PieChart<T>::renderImpl(QTip::Window& window) {
             window->renderRect({0, 0, 200, 200});
             _tooltipRenderer(
                 window,
-                font,
+                _font,
                 item.data,
                 item.value,
                 item.percent,
@@ -177,8 +177,8 @@ void PieChart<T>::renderImpl(QTip::Window& window) {
         else if (!tooltipDrawn) {
             tooltipDrawn = true;
             QTip::Color color = {255, 255, 255, alpha};
-            window->renderText(font, item.label.c_str(), mouseX, mouseY, color);
-            window->renderText(font, Detail::fmt("%.1f%%", item.percent * 100).c_str(), mouseX, mouseY + 16, color);
+            window->renderText(_font, item.label.c_str(), mouseX, mouseY, color);
+            window->renderText(_font, Detail::fmt("%.1f%%", item.percent * 100).c_str(), mouseX, mouseY + 16, color);
         }
     }
 }
@@ -187,7 +187,7 @@ template <typename T>
 bool PieChart<T>::handleEvent(const QTip::Event& event) {
     switch (event.type) {
     case QTip::EventType::MouseMoved: {
-        mousePosition = {event.mouseMove.position.x, event.mouseMove.position.y};
+        _mousePosition = {event.mouseMove.position.x, event.mouseMove.position.y};
         if (_tooltip) {
             _hoveredOn = -1;
             for (int i = 0; i < _items.size(); i++) {
@@ -206,7 +206,7 @@ bool PieChart<T>::handleEvent(const QTip::Event& event) {
 
 template <typename T>
 QTip::Point PieChart<T>::minimumSize() const {
-    return {100, 100}; // at least hundred
+    return {100, 100}; // at least a hundred
 }
 
 template <typename T>

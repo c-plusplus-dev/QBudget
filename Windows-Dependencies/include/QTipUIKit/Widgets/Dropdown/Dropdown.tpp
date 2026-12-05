@@ -10,7 +10,7 @@
 #include "QTipUIKit/Containers/List.h"
 
 template <typename T>
-Dropdown<T>::Dropdown(QTip::Rect rect) requires Enum<T> : _itemsView({}) {
+Dropdown<T>::Dropdown(QTip::Rect rect, QTip::Font font) requires Enum<T> : _itemsView({}), _buttonStyle(font) {
     _rect = rect;
     _preferredRect = rect;
 
@@ -27,7 +27,7 @@ Dropdown<T>::Dropdown(QTip::Rect rect) requires Enum<T> : _itemsView({}) {
 }
 
 template <typename T>
-Dropdown<T>::Dropdown(QTip::Rect rect, std::vector<T> items, Formatter formatter) : _itemsView({}) {
+Dropdown<T>::Dropdown(QTip::Rect rect, std::vector<T> items, Formatter formatter, QTip::Font font) : _itemsView({}) {
     _rect = rect;
     _preferredRect = rect;
 
@@ -41,7 +41,7 @@ Dropdown<T>::Dropdown(QTip::Rect rect, std::vector<T> items, Formatter formatter
 }
 
 template <typename T>
-Dropdown<T>::Dropdown(QTip::Rect rect, std::vector<T> items) requires StringConvertible<T> : _itemsView({}) {
+Dropdown<T>::Dropdown(QTip::Rect rect, std::vector<T> items, QTip::Font font) requires StringConvertible<T> : _itemsView({}) {
     _rect = rect;
     _preferredRect = rect;
 
@@ -55,7 +55,7 @@ Dropdown<T>::Dropdown(QTip::Rect rect, std::vector<T> items) requires StringConv
 }
 
 template <typename T>
-Dropdown<T>::Dropdown(QTip::Rect rect, std::vector<DropdownItem<T>> items) : _items(std::move(items)), _itemsView({}) {
+Dropdown<T>::Dropdown(QTip::Rect rect, std::vector<DropdownItem<T>> items, QTip::Font font) : _items(std::move(items)), _itemsView({}) {
     _rect = rect;
     _preferredRect = rect;
 
@@ -185,6 +185,12 @@ void Dropdown<T>::printItems() const {
 
 template <typename T>
 void Dropdown<T>::init() {
+    _buttonStyle.color = {50, 50, 50};
+    _buttonStyle.hoverColor = {70, 70, 70};
+    _buttonStyle.pressedColor = {30, 30, 30};
+    _buttonStyle.disabledColor = {20, 20, 20};
+    _buttonStyle.fontColor = QTip::Color::white;
+
     _shownItems = std::min(std::size_t{4}, _items.size());
     positionView();
 

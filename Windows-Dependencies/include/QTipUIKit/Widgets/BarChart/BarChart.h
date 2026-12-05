@@ -74,20 +74,23 @@ public:
     BarChart(
         QTip::Rect rect,
         std::vector<T> items,
-        bool tooltip = false
+        bool tooltip = false,
+        QTip::Font font = Detail::defaultFont()
     ) requires BarChartConvertible<T>;
 
     BarChart(
         QTip::Rect rect,
         std::vector<T> items,
         Formatters formatters,
-        bool tooltip = false
+        bool tooltip = false,
+        QTip::Font font = Detail::defaultFont()
     );
 
     BarChart(
         QTip::Rect rect,
         std::vector<BarChartItem<T>> items,
-        bool tooltip = false
+        bool tooltip = false,
+        QTip::Font font = Detail::defaultFont()
     );
 
     ~BarChart() override = default;
@@ -143,8 +146,8 @@ private:
 
     TooltipRenderer _tooltipRenderer;
 
-    QTip::Font font{Detail::defaultFontPath(), 16};
-    QTip::Point mousePosition{};
+    QTip::Font _font;
+    QTip::Point _mousePosition{};
 
 protected:
     void renderImpl(QTip::Window& window) override;

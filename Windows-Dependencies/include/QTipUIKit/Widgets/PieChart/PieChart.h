@@ -61,20 +61,23 @@ public:
     PieChart(
         QTip::Rect rect,
         std::vector<T> items,
-        bool tooltip = false
+        bool tooltip = false,
+        QTip::Font font = Detail::defaultFont()
     ) requires PieChartConvertible<T>;
 
     PieChart(
         QTip::Rect rect,
         std::vector<T> items,
         Formatters formatters,
-        bool tooltip = false
+        bool tooltip = false,
+        QTip::Font font = Detail::defaultFont()
     );
 
     PieChart(
         QTip::Rect rect,
         std::vector<PieChartItem<T>> items,
-        bool tooltip = false
+        bool tooltip = false,
+        QTip::Font font = Detail::defaultFont()
     );
 
     ~PieChart() override = default;
@@ -122,8 +125,8 @@ private:
     TooltipRenderer _tooltipRenderer;
     std::unique_ptr<QTip::RenderTexture> _tooltipTexture;
 
-    QTip::Font font{Detail::defaultFontPath(), 16};
-    QTip::Point mousePosition;
+    QTip::Font _font;
+    QTip::Point _mousePosition;
 
 protected:
     void renderImpl(QTip::Window& window) override;

@@ -156,8 +156,9 @@ template <typename T>
 BarChart<T>::BarChart(
     QTip::Rect rect,
     std::vector<T> items,
-    bool tooltip
-) requires BarChartConvertible<T> {
+    bool tooltip,
+    QTip::Font font
+) requires BarChartConvertible<T> : _font(font) {
     _rect = rect;
     _preferredRect = rect;
     _tooltip = tooltip;
@@ -170,8 +171,9 @@ BarChart<T>::BarChart(
     QTip::Rect rect,
     std::vector<T> items,
     Formatters formatters,
-    bool tooltip
-) {
+    bool tooltip,
+    QTip::Font font
+) : _font(font) {
     _rect = rect;
     _preferredRect = rect;
     _tooltip = tooltip;
@@ -183,8 +185,9 @@ template <typename T>
 BarChart<T>::BarChart(
     QTip::Rect rect,
     std::vector<BarChartItem<T>> items,
-    bool tooltip
-) {
+    bool tooltip,
+    QTip::Font font
+) : _font(font) {
     _rect = rect;
     _preferredRect = rect;
     _tooltip = tooltip;
@@ -422,7 +425,7 @@ bool BarChart<T>::handleEvent(const QTip::Event& event) {
 
     switch (event.type) {
         case QTip::EventType::MouseMoved:
-            mousePosition = {
+            _mousePosition = {
                 event.mouseMove.position.x,
                 event.mouseMove.position.y
             };
@@ -431,7 +434,7 @@ bool BarChart<T>::handleEvent(const QTip::Event& event) {
 
         case QTip::EventType::MouseButtonPressed:
         case QTip::EventType::MouseButtonReleased:
-            mousePosition = {
+            _mousePosition = {
                 event.mouseButton.position.x,
                 event.mouseButton.position.y
             };
@@ -451,7 +454,7 @@ bool BarChart<T>::handleEvent(const QTip::Event& event) {
         size_t newHovered = static_cast<size_t>(-1);
 
         for (size_t i = 0; i < _items.size(); ++i) {
-            if (_items[i].barRect.isPointInside(mousePosition)) {
+            if (_items[i].barRect.isPointInside(_mousePosition)) {
                 newHovered = i;
                 break;
             }
@@ -481,7 +484,7 @@ QTip::Point BarChart<T>::minimumSize() const {
         for (const auto& item : _items) {
             requiredWidth = std::max(
                 requiredWidth,
-                font.getTextWidth(item.label) + axisPadding
+                _font.getTextWidth(item.label) + axisPadding
             );
         }
 
@@ -495,7 +498,7 @@ QTip::Point BarChart<T>::minimumSize() const {
                 requiredWidth + minimumPlotWidth + barSpace
             ),
             minimumPlotHeight +
-                font.getTextHeight("0") * 2.0f +
+                _font.getTextHeight("0") * 2.0f +
                 axisPadding * 2.0f
         };
     }
@@ -505,7 +508,7 @@ QTip::Point BarChart<T>::minimumSize() const {
     for (const auto& item : _items) {
         labelWidth = std::max(
             labelWidth,
-            font.getTextWidth(item.label)
+            _font.getTextWidth(item.label)
         );
     }
 
@@ -519,7 +522,7 @@ QTip::Point BarChart<T>::minimumSize() const {
         std::max(
             64.0f,
             static_cast<float>(_items.size()) * rowHeight +
-                font.getTextHeight("0") * 2.0f +
+                _font.getTextHeight("0") * 2.0f +
                 axisPadding * 2.0f
         )
     };
@@ -621,7 +624,7 @@ void BarChart<T>::calculateLayout() {
 
     const float fontHeight = std::max(
         1.0f,
-        font.getTextHeight("0")
+        _font.getTextHeight("0")
     );
 
     const Detail::BarChartAxisScale axis = Detail::barChartAxisScale(_minimumValue, _maximumValue);
@@ -639,7 +642,7 @@ void BarChart<T>::calculateLayout() {
 
             numberWidth = std::max(
                 numberWidth,
-                font.getTextWidth(Detail::barChartNumber(value))
+                _font.getTextWidth(Detail::barChartNumber(value))
             );
         }
 
@@ -724,7 +727,7 @@ void BarChart<T>::calculateLayout() {
     for (const auto& item : _items) {
         labelWidth = std::max(
             labelWidth,
-            font.getTextWidth(item.label)
+            _font.getTextWidth(item.label)
         );
     }
 
@@ -826,12 +829,12 @@ void BarChart<T>::renderImpl(QTip::Window& window) {
 
     const float fontHeight = std::max(
         1.0f,
-        font.getTextHeight("0")
+        _font.getTextHeight("0")
     );
 
     if (_items.empty()) {
         renderer.renderText(
-            font,
+            _font,
             "No data",
             x + outerPadding,
             y + outerPadding,
@@ -852,7 +855,7 @@ void BarChart<T>::renderImpl(QTip::Window& window) {
     for (const auto& item : _items) {
         labelWidth = std::max(
             labelWidth,
-            font.getTextWidth(item.label)
+            _font.getTextWidth(item.label)
         );
     }
 
@@ -862,7 +865,7 @@ void BarChart<T>::renderImpl(QTip::Window& window) {
 
         numberWidth = std::max(
             numberWidth,
-            font.getTextWidth(Detail::barChartNumber(value))
+            _font.getTextWidth(Detail::barChartNumber(value))
         );
     }
 
@@ -906,7 +909,7 @@ void BarChart<T>::renderImpl(QTip::Window& window) {
                                      float labelY,
                                      QTip::Color color) {
         renderer.renderText(
-            font,
+            _font,
             label.c_str(),
             labelX,
             labelY,
@@ -949,7 +952,7 @@ void BarChart<T>::renderImpl(QTip::Window& window) {
             renderAxisLabel(
                 label,
                 plot.origin.x - axisGap -
-                    font.getTextWidth(label),
+                    _font.getTextWidth(label),
                 tickY - fontHeight / 2.0f,
                 textColor
             );
@@ -967,7 +970,7 @@ void BarChart<T>::renderImpl(QTip::Window& window) {
 
             renderAxisLabel(
                 label,
-                tickX - font.getTextWidth(label) / 2.0f,
+                tickX - _font.getTextWidth(label) / 2.0f,
                 plot.origin.y + plot.size.y + axisGap,
                 textColor
             );
@@ -1020,14 +1023,14 @@ void BarChart<T>::renderImpl(QTip::Window& window) {
                 std::max(0.0f, cellWidth - 2.0f);
 
             const std::string label = Detail::barChartTruncate(
-                font,
+                _font,
                 _items[i].label,
                 availableWidth
             );
 
             renderAxisLabel(
                 label,
-                centerX - font.getTextWidth(label) / 2.0f,
+                centerX - _font.getTextWidth(label) / 2.0f,
                 plot.origin.y + plot.size.y + axisGap,
                 textColor
             );
@@ -1042,7 +1045,7 @@ void BarChart<T>::renderImpl(QTip::Window& window) {
                 (static_cast<float>(i) + 0.5f) * cellHeight;
 
             const std::string label = Detail::barChartTruncate(
-                font,
+                _font,
                 _items[i].label,
                 labelWidth
             );
@@ -1050,7 +1053,7 @@ void BarChart<T>::renderImpl(QTip::Window& window) {
             renderAxisLabel(
                 label,
                 plot.origin.x - axisGap -
-                    font.getTextWidth(label),
+                    _font.getTextWidth(label),
                 centerY - fontHeight / 2.0f,
                 textColor
             );
@@ -1095,19 +1098,19 @@ void BarChart<T>::renderImpl(QTip::Window& window) {
         if (_tooltipRenderer) {
             _tooltipRenderer(
                 window,
-                font,
+                _font,
                 item.data,
                 item.value,
                 static_cast<uint8_t>(255)
             );
         } else {
-            renderer.renderText(font, item.label.c_str(), 0, 0, QTip::Color::white);
-            renderer.renderText(font, std::to_string(item.value).c_str(), 0, 16, QTip::Color::white);
+            renderer.renderText(_font, item.label.c_str(), 0, 0, QTip::Color::white);
+            renderer.renderText(_font, std::to_string(item.value).c_str(), 0, 16, QTip::Color::white);
         }
     }
     renderer.resetTarget();
     renderer.renderTexture(target, QTip::Rect::zero, {
-        .origin = mousePosition + QTip::Point{10, 10},
+        .origin = _mousePosition + QTip::Point{10, 10},
         .size = {100, 100}
     });
 }

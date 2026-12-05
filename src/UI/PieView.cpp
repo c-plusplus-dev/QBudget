@@ -207,7 +207,8 @@ PieView::PieView(
           std::make_unique<PieChart<Block*>>(
               QTip::Rect{},
               std::vector<PieChartItem<Block*>>{},
-              true
+              true,
+              _font
           )
       ) {
     _rect = rect;

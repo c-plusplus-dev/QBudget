@@ -60,7 +60,8 @@ BarView::BarView(
     _chart = std::make_unique<BarChart<MonthBar>>(
         Rect{},
         std::vector<BarChartItem<MonthBar>>{},
-        true
+        true,
+        _font
     );
     _chart->parent = this;
     _chart->setTooltipRenderer(

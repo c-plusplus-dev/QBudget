@@ -111,17 +111,17 @@ void MonthsView::layout() {
     const float width = std::max(0.0f, _rect.size.x);
     const float height = std::max(0.0f, _rect.size.y);
 
-    const float offset = std::max(static_cast<float>(_cachedYearTotalText.size()) * 19.2f, 116.0f) - 40.0f;
-
-    _previousYearButton->setRect({
-        _rect.origin.x + width - offset,
+    _nextYearButton->setRect({
+        _rect.origin.x + width - 38.0f,
         _rect.origin.y + 12.0f,
         32.0f,
         32.0f
     });
 
-    _nextYearButton->setRect({
-        _rect.origin.x + width - 38.0f,
+    const float offset = static_cast<float>(_cachedYearTotalText.length()) * 9.6f + 20.0f;
+
+    _previousYearButton->setRect({
+        _nextYearButton->rect().origin.x - 32.0f - offset,
         _rect.origin.y + 12.0f,
         32.0f,
         32.0f
@@ -305,26 +305,24 @@ void MonthsView::renderImpl(Window& window) {
     _previousYearButton->render(window);
     _nextYearButton->render(window);
 
-    const Rect& previousYearRect = _previousYearButton->rect();
-    const float yearTextWidth = static_cast<float>(_cachedYearText.size()) * 9.6f;
-    const float yearTotalTextWidth = static_cast<float>(_cachedYearTotalText.size()) * 9.6f;
-    const float offset = std::max(yearTextWidth, yearTotalTextWidth) - 48.0f;
+    auto nextYearButtonRect = _nextYearButton->rect();
+    const float yearTextWidth = static_cast<float>(_cachedYearText.length()) * 9.6f;
+    const float yearTotalTextWidth = static_cast<float>(_cachedYearTotalText.length()) * 9.6f;
+    const float offset = std::max(yearTextWidth, yearTotalTextWidth) / 2.0f + 10.0f;
 
-    window->renderText(
+    window->renderTextCentered(
         _font,
         _cachedYearText.c_str(),
-        previousYearRect.origin.x + offset +
-            (42.0f - yearTextWidth) * 0.5f,
-        _rect.origin.y + 9.0f,
+        nextYearButtonRect.origin.x - offset,
+        nextYearButtonRect.origin.y + 7.0f,
         Color::white
     );
 
-    window->renderText(
+    window->renderTextCentered(
         _font,
         _cachedYearTotalText.c_str(),
-        previousYearRect.origin.x + offset +
-            (42.0f - yearTotalTextWidth) * 0.5f,
-        _rect.origin.y + 25.0f,
+        nextYearButtonRect.origin.x - offset,
+        nextYearButtonRect.origin.y + 25.0f,
         Color::white
     );
 

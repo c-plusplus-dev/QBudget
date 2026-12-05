@@ -1214,7 +1214,6 @@ private:
 #define MODDABLE_DETAIL_EXTEND_IMPL(                                  \
     TYPE, NAME, FUNCTION, ID                                           \
 )                                                                       \
-namespace {                                                             \
     [[maybe_unused]] const bool                                         \
         MODDABLE_DETAIL_JOIN(_moddable_registration_, ID) = [] {       \
             TYPE::extend(                                               \
@@ -1222,14 +1221,20 @@ namespace {                                                             \
                 FUNCTION                                                 \
             );                                                           \
             return true;                                                \
-        }();                                                             \
-}
+        }();
 
 
-#define MODDABLE_EXTEND(TYPE, NAME, FUNCTION)                           \
+#define MODDABLE_EXTEND_LOCAL(TYPE, NAME, FUNCTION)                    \
     MODDABLE_DETAIL_EXTEND_IMPL(                                        \
         TYPE, NAME, FUNCTION, __COUNTER__                                \
     )
+
+#define MODDABLE_EXTEND_GLOBAL(TYPE, NAME, FUNCTION)                    \
+namespace {                                                            \
+    MODDABLE_DETAIL_EXTEND_IMPL(                                        \
+        TYPE, NAME, FUNCTION, __COUNTER__                                \
+    )                                                                   \
+}
 
 
 // ============================================================
@@ -1239,16 +1244,21 @@ namespace {                                                             \
 #define MODDABLE_DETAIL_VARIABLE_IMPL(                                 \
     TYPE, VARIABLE_TYPE, NAME, ID                                      \
 )                                                                       \
-namespace {                                                             \
     [[maybe_unused]] const bool                                         \
         MODDABLE_DETAIL_JOIN(_moddable_variable_registration_, ID) = [] { \
             TYPE::template extendVariable<VARIABLE_TYPE>(NAME);         \
             return true;                                                \
-        }();                                                             \
-}
+        }();
 
 
-#define MODDABLE_VARIABLE(TYPE, VARIABLE_TYPE, NAME)                    \
+#define MODDABLE_VARIABLE_LOCAL(TYPE, VARIABLE_TYPE, NAME)              \
     MODDABLE_DETAIL_VARIABLE_IMPL(                                      \
         TYPE, VARIABLE_TYPE, NAME, __COUNTER__                           \
     )
+
+#define MODDABLE_VARIABLE_GLOBAL(TYPE, VARIABLE_TYPE, NAME)              \
+namespace {                                                             \
+    MODDABLE_DETAIL_VARIABLE_IMPL(                                      \
+        TYPE, VARIABLE_TYPE, NAME, __COUNTER__                           \
+    )                                                                   \
+}

@@ -7,7 +7,7 @@ if(CMAKE_VERSION VERSION_LESS "2.8.12")
    message(FATAL_ERROR "CMake >= 2.8.12 required")
 endif()
 cmake_policy(PUSH)
-cmake_policy(VERSION 2.8.12...4.2)
+cmake_policy(VERSION 2.8.12...4.3)
 #----------------------------------------------------------------
 # Generated CMake target import file.
 #----------------------------------------------------------------
@@ -19,7 +19,7 @@ set(CMAKE_IMPORT_FILE_VERSION 1)
 set(_cmake_targets_defined "")
 set(_cmake_targets_not_defined "")
 set(_cmake_expected_targets "")
-foreach(_cmake_expected_target IN ITEMS QTip::QTip)
+foreach(_cmake_expected_target IN ITEMS QTip::QTip QTip::Gamepad)
   list(APPEND _cmake_expected_targets "${_cmake_expected_target}")
   if(TARGET "${_cmake_expected_target}")
     list(APPEND _cmake_targets_defined "${_cmake_expected_target}")
@@ -61,6 +61,14 @@ add_library(QTip::QTip STATIC IMPORTED)
 set_target_properties(QTip::QTip PROPERTIES
   INTERFACE_INCLUDE_DIRECTORIES "${_IMPORT_PREFIX}/include"
   INTERFACE_LINK_LIBRARIES "\$<LINK_ONLY:SDL3::SDL3-shared>;\$<LINK_ONLY:SDL3_ttf::SDL3_ttf-shared>;\$<LINK_ONLY:SDL3_image::SDL3_image-shared>"
+)
+
+# Create imported target QTip::Gamepad
+add_library(QTip::Gamepad STATIC IMPORTED)
+
+set_target_properties(QTip::Gamepad PROPERTIES
+  INTERFACE_INCLUDE_DIRECTORIES "${_IMPORT_PREFIX}/include"
+  INTERFACE_LINK_LIBRARIES "QTip::QTip"
 )
 
 # Load information for each installed configuration.

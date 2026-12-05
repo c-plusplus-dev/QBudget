@@ -50,6 +50,8 @@ public:
 
     virtual void clear();
 
+    const std::vector<std::unique_ptr<UIObject>>& children() const;
+
     [[nodiscard]] QTip::Point minimumSize() const override;
     [[nodiscard]] QTip::Point preferredSize() const override;
 

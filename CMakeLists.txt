@@ -215,9 +215,15 @@ if(WIN32)
 
 elseif(APPLE)
     set(CPACK_GENERATOR "DragNDrop")
-
     set(CPACK_DMG_VOLUME_NAME "QBudget")
 
+    set(CPACK_DMG_BACKGROUND_IMAGE
+        "${CMAKE_SOURCE_DIR}/assets/dmg-background.tiff"
+    )
+
+    set(CPACK_DMG_DS_STORE_SETUP_SCRIPT
+        "${CMAKE_SOURCE_DIR}/cmake/DMGSetup.scpt"
+    )
 endif()
 
 include(CPack)

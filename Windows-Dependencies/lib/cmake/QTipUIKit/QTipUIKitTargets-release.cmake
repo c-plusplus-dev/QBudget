@@ -1,15 +1,15 @@
 #----------------------------------------------------------------
-# Generated CMake target import file for configuration "Debug".
+# Generated CMake target import file for configuration "Release".
 #----------------------------------------------------------------
 
 # Commands may need to know the format version.
 set(CMAKE_IMPORT_FILE_VERSION 1)
 
-# Import target "QTipUIKit::QTipUIKit" for configuration "Debug"
-set_property(TARGET QTipUIKit::QTipUIKit APPEND PROPERTY IMPORTED_CONFIGURATIONS DEBUG)
+# Import target "QTipUIKit::QTipUIKit" for configuration "Release"
+set_property(TARGET QTipUIKit::QTipUIKit APPEND PROPERTY IMPORTED_CONFIGURATIONS RELEASE)
 set_target_properties(QTipUIKit::QTipUIKit PROPERTIES
-  IMPORTED_LINK_INTERFACE_LANGUAGES_DEBUG "CXX"
-  IMPORTED_LOCATION_DEBUG "${_IMPORT_PREFIX}/lib/libQTipUIKit.a"
+  IMPORTED_LINK_INTERFACE_LANGUAGES_RELEASE "CXX"
+  IMPORTED_LOCATION_RELEASE "${_IMPORT_PREFIX}/lib/libQTipUIKit.a"
   )
 
 list(APPEND _cmake_import_check_targets QTipUIKit::QTipUIKit )

@@ -160,7 +160,7 @@ float ItemView::calculateWidth() const {
 
 void ItemView::updateLayout() {
     _cachedName = _item->name;
-    _cachedCostText = std::to_string(_item->cost) + "kr";
+    _cachedCostText = (-_item->cost > 0 ? "+" : "") + std::to_string(-_item->cost) + "kr";
     _preferredRect.size.x = calculateWidth();
     _preferredRect.size.y = kItemHeight;
 

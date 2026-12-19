@@ -160,7 +160,7 @@ std::vector<Block*> eligibleBlocks(const Database& database) {
     blocks.reserve(database.blocks().size());
 
     for (auto& block : database.blocks()) {
-        const std::int64_t value = block->total();
+        const std::int64_t value = -block->total();
 
         if (block->name.empty() || value <= 0) {
             continue;
@@ -278,7 +278,7 @@ void PieView::rebuildData() {
 
     for (std::size_t i = 0; i < blocks.size(); ++i) {
         const std::int64_t value = blocks[i]->total();
-        const double percent = total > 0.0
+        const double percent = total <= 0.0
             ? static_cast<double>(value) / total
             : 0.0;
 

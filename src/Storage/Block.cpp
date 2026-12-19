@@ -13,7 +13,7 @@ namespace {
 
 constexpr std::uint64_t kMinimumSerializedItemSize = 12;
 
-void checkedAdd(std::int64_t& total, const std::int32_t value) {
+void checkedSub(std::int64_t& total, const std::int32_t value) {
     if (value > 0 &&
         total > std::numeric_limits<std::int64_t>::max() - value) {
         throw std::overflow_error("Block total exceeds int64_t range");
@@ -24,7 +24,7 @@ void checkedAdd(std::int64_t& total, const std::int32_t value) {
         throw std::overflow_error("Block total exceeds int64_t range");
     }
 
-    total += value;
+    total -= value;
 }
 
 } // namespace
@@ -97,7 +97,7 @@ std::int64_t Block::total() const {
     std::int64_t sum = 0;
     for (const auto& item : items) {
         if (item) {
-            checkedAdd(sum, item->cost);
+            checkedSub(sum, item->cost);
         }
     }
 

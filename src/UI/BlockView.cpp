@@ -832,7 +832,23 @@ void BlockView::onEdit(ItemView& itemView) {
         _font
     );
 
-    costTextbox.type(std::to_string(item.cost));
+    costTextbox.type(std::to_string(std::abs(item.cost)));
+
+    CheckboxStyle checkboxStyle;
+    checkboxStyle.color = {50, 50, 50};
+    checkboxStyle.hoverColor = {70, 70, 70};
+    checkboxStyle.pressedColor = {30, 30, 30};
+
+    auto& checkbox = content.add<Checkbox>(0, 160, 25, 25, checkboxStyle);
+
+    checkbox.checked = item.cost < 0;
+
+    c.add<Label>(
+        "Income",
+        Color::white,
+        Point{30, checkbox.rect().origin.y},
+        _font
+    );
 
     ButtonStyle style;
     style.color = {50, 50, 50};
@@ -862,8 +878,9 @@ void BlockView::onEdit(ItemView& itemView) {
             return;
         }
 
+        auto sign = checkbox.checked ? -1 : 1;
         item.name = nameTextbox.getText();
-        item.cost = cost;
+        item.cost = cost * sign;
         _block.markChanged();
         itemView.updateLayout();
         layoutItemViews();
@@ -978,6 +995,20 @@ void BlockView::onAddItem() {
         _font
     );
 
+    CheckboxStyle checkboxStyle;
+    checkboxStyle.color = {50, 50, 50};
+    checkboxStyle.hoverColor = {70, 70, 70};
+    checkboxStyle.pressedColor = {30, 30, 30};
+
+    auto& checkbox = content.add<Checkbox>(0, 160, 25, 25, checkboxStyle);
+
+    c.add<Label>(
+        "Income",
+        Color::white,
+        Point{30, checkbox.rect().origin.y},
+        _font
+    );
+
     ButtonStyle style;
     style.color = {50, 50, 50};
     style.hoverColor = {70, 70, 70};
@@ -1005,9 +1036,10 @@ void BlockView::onAddItem() {
             std::cout << "Cost must be a number" << std::endl;
             return;
         }
+        int sign = checkbox.checked ? -1 : 1;
         auto item = std::make_unique<Block::Item>(
             nameTextbox.getText(),
-            cost
+            cost * sign
         );
         item->parent = &_block;
         _block.items.push_back(std::move(item));
@@ -1136,7 +1168,8 @@ void BlockView::renderImpl(Window& window) {
 
     const std::uint64_t revision = _block.revision();
     if (_cachedTotalRevision != revision) {
-        _cachedTotalText = std::to_string(_block.total()) + "kr";
+        const auto total = _block.total();
+        _cachedTotalText = (total > 0 ? "+" : "") + std::to_string(total) + "kr";
         _cachedTotalRevision = revision;
     }
 

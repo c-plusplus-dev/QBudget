@@ -1149,7 +1149,11 @@ void BlockView::renderImpl(Window& window) {
             window->renderRoundedRect(_itemDragPlaceholder, 10);
         }
 
-        _itemScrollView->render(window);
+        // If we don't have any items, don't bother to call the scrollView to render the
+        // non-existent children.
+        if (!_itemViews.empty()) {
+            _itemScrollView->render(window);
+        }
     } else {
         _delete->render(window);
     }

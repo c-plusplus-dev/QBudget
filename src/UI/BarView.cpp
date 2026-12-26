@@ -75,7 +75,7 @@ BarView::BarView(
                 MonthPalette::names[static_cast<std::size_t>(month.month - 1)]
             };
             const std::string amount = month.hasBlock
-                ? std::to_string(month.amount) + " kr"
+                ? (month.amount > 0 ? "+" : "") + std::to_string(month.amount) + " kr"
                 : "No entry";
 
             window->renderText(font, monthName.c_str(), 5.0f, 5.0f, color);
@@ -213,7 +213,7 @@ void BarView::refreshData() {
     _titleText = _selectedBlock.empty() ? "No blocks found" : _selectedBlock;
     int64_t total = 0;
     for (auto value : values) total += value;
-    _yearAndTotalText = "Year: " + std::to_string(year) + " | Total: " + std::to_string(total);
+    _yearAndTotalText = "Year: " + std::to_string(year) + " | Total: " + (total > 0 ? "+" : "") + std::to_string(total);
     _values = values;
     _availableMonths = available;
     _hasBlock = hasBlock;
@@ -241,7 +241,7 @@ void BarView::refreshData() {
                 monthAvailable,
                 hasSelectedBlock
             },
-            static_cast<double>(_values[index]),
+            static_cast<double>(std::abs(_values[index])),
             std::string{MonthPalette::abbreviations[index]},
             monthAvailable
                 ? MonthPalette::color(month)

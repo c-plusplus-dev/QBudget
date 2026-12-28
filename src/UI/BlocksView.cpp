@@ -827,8 +827,10 @@ void BlocksView::renderImpl(Window& window) {
     if (_cachedDatabaseRevision != databaseRevision ||
         _cachedTotalMonth != _currentMonth ||
         _cachedTotalYear != _currentYear) {
+        const auto total = _database.total();
         _cachedTotalText = fmt(
-            "Total: %" PRId64 "kr | Date: %d-%02d",
+            "Total: %s%" PRId64 " kr | Date: %d-%02d",
+            total > 0 ? "+" : "",
             _database.total(),
             _currentYear,
             _currentMonth

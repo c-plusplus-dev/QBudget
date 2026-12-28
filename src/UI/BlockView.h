@@ -14,6 +14,7 @@
 #include <optional>
 #include <string>
 #include <vector>
+#include <Q-Tip/Timer.h>
 
 #include <QTipUIKit/UIKit.h>
 #include <QTipUIKit/Containers/ScrollView.h>
@@ -137,6 +138,8 @@ private:
     std::uint64_t _cachedTotalRevision =
         std::numeric_limits<std::uint64_t>::max();
     std::string _cachedTotalText;
+
+    QTip::Timer _errorTimer;
 };
 
 #endif // QBUDGET_BLOCKVIEW_H

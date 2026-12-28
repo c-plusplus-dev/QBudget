@@ -616,7 +616,7 @@ void PieView::renderImpl(QTip::Window& window) {
     if (_entries.empty()) {
         window->renderText(
             _font,
-            "No positive block totals",
+            "No expenses to display",
             _rect.origin.x + _rect.size.x * 0.5f - 100.0f,
             _rect.origin.y + _rect.size.y * 0.5f,
             QTip::Color{160, 160, 160}

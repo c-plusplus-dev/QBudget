@@ -93,7 +93,7 @@ void MonthsView::refreshData() {
         MonthTile& tile = _tiles[static_cast<std::size_t>(month - 1)];
         tile.available = true;
         tile.total = database->total();
-        tile.detail = std::to_string(tile.total) + " kr";
+        tile.detail = (tile.total > 0 ? "+" : "") + std::to_string(tile.total) + " kr";
     }
 
     int64_t yearTotal = 0;

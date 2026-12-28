@@ -13,6 +13,7 @@
 #include <cinttypes>
 #include <charconv>
 #include <QTipUIKit/Containers/List.h>
+#include <Q-Tip/Timer.h>
 
 #include "Helpers.h"
 #include "Spacer.h"
@@ -821,7 +822,7 @@ void BlockView::onEdit(ItemView& itemView) {
     nameTextbox.type(item.name);
 
     content.add<Label>(
-        "Cost:",
+        "Amount:",
         Color::white,
         Point{0, 96},
         _font
@@ -874,13 +875,18 @@ void BlockView::onEdit(ItemView& itemView) {
     saveButton.setOnClick([&] {
         int32_t cost;
         if (!parse_int32(costTextbox.getText(), cost)) {
-            std::cout << "Cost must be a number" << std::endl;
+            auto& errorLabel = content.add<Label>("The amount must be a number", Color::red, Point{0, 0}, _font);
+            _errorTimer.start(std::chrono::milliseconds(1500), [&](std::stop_token stop) {
+                content.remove(errorLabel);
+                saveButton.enable();
+            });
+            saveButton.disable();
             return;
         }
 
         auto sign = checkbox.checked ? -1 : 1;
         item.name = nameTextbox.getText();
-        item.cost = cost * sign;
+        item.cost = std::abs(cost) * sign;
         _block.markChanged();
         itemView.updateLayout();
         layoutItemViews();
@@ -914,7 +920,7 @@ void BlockView::onDelete(ItemView& itemView) {
     );
 
     content.add<Label>(
-        fmt("The item is worth: %" PRId32 "kr", itemView.item().cost),
+        fmt("The item is worth: %s%" PRId32 " kr", -itemView.item().cost > 0 ? "+" : "", -itemView.item().cost),
         Color::white,
         Point{0, 52},
         _font
@@ -984,7 +990,7 @@ void BlockView::onAddItem() {
     );
 
     content.add<Label>(
-        "Cost:",
+        "Amount:",
         Color::white,
         Point{0, 96},
         _font
@@ -1033,13 +1039,18 @@ void BlockView::onAddItem() {
     createButton.setOnClick([&] {
         int32_t cost;
         if (!parse_int32(costTextbox.getText(), cost)) {
-            std::cout << "Cost must be a number" << std::endl;
+            auto& errorLabel = content.add<Label>("The amount must be a number", Color::red, Point{0, 0}, _font);
+            _errorTimer.start(std::chrono::milliseconds(1500), [&](std::stop_token stop) {
+                content.remove(errorLabel);
+                createButton.enable();
+            });
+            createButton.disable();
             return;
         }
         int sign = checkbox.checked ? -1 : 1;
         auto item = std::make_unique<Block::Item>(
             nameTextbox.getText(),
-            cost * sign
+            std::abs(cost) * sign
         );
         item->parent = &_block;
         _block.items.push_back(std::move(item));
@@ -1173,7 +1184,7 @@ void BlockView::renderImpl(Window& window) {
     const std::uint64_t revision = _block.revision();
     if (_cachedTotalRevision != revision) {
         const auto total = _block.total();
-        _cachedTotalText = (total > 0 ? "+" : "") + std::to_string(total) + "kr";
+        _cachedTotalText = (total > 0 ? "+" : "") + std::to_string(total) + " kr";
         _cachedTotalRevision = revision;
     }
 

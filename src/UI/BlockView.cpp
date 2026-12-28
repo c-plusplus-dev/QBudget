@@ -875,12 +875,7 @@ void BlockView::onEdit(ItemView& itemView) {
     saveButton.setOnClick([&] {
         int32_t cost;
         if (!parse_int32(costTextbox.getText(), cost)) {
-            auto& errorLabel = content.add<Label>("The amount must be a number", Color::red, Point{0, 0}, _font);
-            _errorTimer.start(std::chrono::milliseconds(1500), [&](std::stop_token stop) {
-                content.remove(errorLabel);
-                saveButton.enable();
-            });
-            saveButton.disable();
+            content.add<Label>("The amount must be a number", Color::red, Point{0, 0}, _font);
             return;
         }
 
@@ -1039,12 +1034,7 @@ void BlockView::onAddItem() {
     createButton.setOnClick([&] {
         int32_t cost;
         if (!parse_int32(costTextbox.getText(), cost)) {
-            auto& errorLabel = content.add<Label>("The amount must be a number", Color::red, Point{0, 0}, _font);
-            _errorTimer.start(std::chrono::milliseconds(1500), [&](std::stop_token stop) {
-                content.remove(errorLabel);
-                createButton.enable();
-            });
-            createButton.disable();
+            content.add<Label>("The amount must be a number", Color::red, Point{0, 0}, _font);
             return;
         }
         int sign = checkbox.checked ? -1 : 1;

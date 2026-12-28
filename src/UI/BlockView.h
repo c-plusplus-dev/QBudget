@@ -138,8 +138,6 @@ private:
     std::uint64_t _cachedTotalRevision =
         std::numeric_limits<std::uint64_t>::max();
     std::string _cachedTotalText;
-
-    QTip::Timer _errorTimer;
 };
 
 #endif // QBUDGET_BLOCKVIEW_H
